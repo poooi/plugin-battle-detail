@@ -67,7 +67,8 @@ class PacketManager extends EventEmitter {
 
     if (req.path === '/kcsapi/api_get_member/mapinfo') {
       const { body } = req as { body: APIGetMemberMapinfoResponse }
-      this.api_base_corps = [...body.api_air_base]
+      // absent for players without any air base
+      this.api_base_corps = [...(body.api_air_base ?? [])]
     }
     if (['/kcsapi/api_req_air_corps/supply', '/kcsapi/api_req_air_corps/set_plane'].includes(req.path)) {
       const { body, postBody } = req as { body: APIReqAirCorpsSupplyResponse | APIReqAirCorpsSetPlaneResponse; postBody: APIReqAirCorpsSupplyRequest | APIReqAirCorpsSetPlaneRequest }
